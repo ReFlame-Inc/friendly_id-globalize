@@ -1,5 +1,7 @@
+# frozen_string_literal: true
+
 module FriendlyId
   module Globalize
-    VERSION = '1.0.0.alpha4'
+    VERSION = "1.1.0"
   end
 end
