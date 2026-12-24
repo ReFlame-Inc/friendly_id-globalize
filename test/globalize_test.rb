@@ -10,7 +10,7 @@ ActiveRecord::Base.establish_connection adapter: 'sqlite3', database: ':memory:'
 ::I18n.enforce_available_locales = false
 Globalize.fallbacks = {:en => [:en, :de], :de => [:de, :en]}
 
-class FriendlyIdGlobalizeTest < ActiveRecord::Migration
+class FriendlyIdGlobalizeTest < ActiveRecord::Migration[ActiveRecord::Migration.current_version]
   def self.up
     create_table :articles do |t|
       t.string   :name
@@ -37,7 +37,7 @@ class Module
   end
 end
 
-class GlobalizeTest < MiniTest::Unit::TestCase
+class GlobalizeTest < Minitest::Test
 
   def transaction
     ActiveRecord::Base.transaction { yield ; raise ActiveRecord::Rollback }
